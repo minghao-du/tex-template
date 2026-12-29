@@ -1,136 +1,113 @@
-# Erick's preferences when writing papers
+# Scientific Writing Guidelines
 
-**Important:** when you are done with a paper, upload all analysis files, compressed, to [Economy file storage](https://github.com/matsengrp/wiki/wiki/Economy-File-Storage-(long-term-data-archive)).
+These guidelines promote clear, concise, publication-ready academic prose and diff-friendly LaTeX source.
 
 ## General principles
 
-* I strongly prefer one sentence per line in TeX files, which enables easy reorganization and diffs that do not get ugly from line wrapping.
-* I like to write a fairly complete introduction first, ensuring that the work is properly motivated and hangs together before writing the rest.
-* Understatement is powerful: overstating your advance doesn't really help make a case, and can annoy reviewers who are fond of previous methods.
-  If you are making a substantial advance, they will notice.
-* If you haven't spellchecked and read every word of the final version aloud, it's not ready to submit.
-* **Important**: first revise at the section level, then the paragraph level, then the sentence level, then the word level.
-Not following this can lead to a serious waste of effort by throwing away carefully crafted prose.
-* Vladimir's organizational principle is to start each methods section with "we have data of this form" and describe what is desired of that data, and progressively unwind the methods based on that goal.
-* Vladimir's goal is to keep people engaged as long as possible, and we want to keep them from getting annoyed/bored/confused and giving up on reading the paper.
-* Please do not make major changes in paper structure or notation without us discussing it first.
+* Keep **one sentence per line** in TeX files for easy reorganization and clean diffs without line-wrapping noise.
+* Draft a fairly complete introduction early so the work is properly motivated and cohesive before writing the rest.
+* Favor understatement over overstatement. Overstating an advance rarely helps and can alienate reviewers who value prior methods; substantial advances speak for themselves.
+* Spellcheck and read every word of the final version aloud before submitting.
+* **Revise hierarchically**: first at the section level, then paragraph, then sentence, then word. Reversing this order wastes effort on prose that may be cut or moved.
+* Keep readers engaged by avoiding unnecessary confusion, repetition, and filler.
+* Do not make major changes to paper structure or notation without discussing them with co-authors first.
 
-## Section
+## Document structure
 
-* Sections should follow the layout specified by the intended journal.
-* The work should be clearly motivated.
-* Sections should flow logically.
-* The last paragraph of the introduction should begin with an "In this paper" statement, and the rest of that paragraph should describe the contents of the paper.
-
+* **Abstract**: follow *problem → gap → approach → headline result → implication*, with one result per sentence rather than compounds that stack several results.
+* **Introduction**: follow the layout expected by the target journal. Introduce every object before any paragraph about it, including prior-work paragraphs. Open the new material with "In this paper" (with no prior-work paragraph following it), and use the final paragraph to summarize the main results followed by the paper roadmap.
+* **Methods**: open each methods section by stating the form of the data and what is desired from it, then build the method progressively from that goal.
+* Sections should flow logically and clearly motivate each step.
 
 ## Paragraphs
 
-* Paragraphs begin with topic sentences that make a complete statement then defended by the rest of the paragraph (if it is a complex statement, don't be afraid of the semicolon!).
-* Generally speaking there should be one idea per paragraph.
-* In almost all cases, a paragraph should have at least three sentences.
-* Amazing advice from Harmit Malik: rather than ending a paragraph with a problem and starting the following paragraph with a solution, end the paragraph with an indication of the solution and then start the next paragraph with "Indeed, [then more fully reinforce my point and develop it more...]"
+* Order every paragraph for scanning: start with a topic sentence that states the claim so that reading only first sentences conveys the entire argument.
+* Do not place supporting details before the claim they support. When using an analogy, state the properties of the primary object first, then name what else shares them. If the payoff sits in the last sentence, move it to the first.
+* Keep one idea per paragraph, and in almost all cases write at least three sentences.
+* When transitioning from a problem to a solution, end the paragraph with an indication of the solution and open the next paragraph with how it develops (for example, "Indeed, ...").
 
+## Sentences and prose editing
 
-## Sentences
+Many stylistic weaknesses share one root cause: the main clause goes inert and the real content moves into an appositive, a subordinate clause, or the agent slot of a passive.
 
-* Avoid writing about the process as if they were the primary object of interest. [Nominalizations](http://opinionator.blogs.nytimes.com/2012/07/23/zombie-nouns/?_r=2), a.k.a. zombie nouns, can reveal that you are slipping into meta-speak.
-* If "the fact that" appears in your text you are using nominalizations.
-* Simply put, *have the primary noun and the primary verb in the sentence describe the most important actor and action in that sentence*.
-* Don't say: ~~We ran an analysis and the results are in Figure 1.~~ Instead: We find that XXX and YYY (Figure 1).
-* use `eqref` to refer to equations, which puts in the parentheses. Don't put `Equation \eqref{xxx}`, just the reference itself.
-* I like alternating between short and long sentences.
-* Beware of [comma splices](https://www.grammarly.com/blog/comma-splice/) and run-ons.
-
+* **Plain words, clear actors, connected sentences**: use one term per concept, prefer active voice, and avoid noun clusters longer than three words. Vary sentence length. When one claim leads to the next (contrast, cause, or purpose), join them with a plain connective (*but*, *yet*, *so that*, *because*) instead of leaving choppy short declaratives side by side. Keep causal or conditional links inside one sentence, and keep all hypotheses of a formal statement together.
+* **Put the payoff in the main clause**: fronted qualifiers followed by trailing relative or participial clauses (*Under X, Y depends on Z that no W samples*; *…, leaving a contrast of Q*; *…, without fitting a model*) bury the finding at the end. Lead with the actor and make the finding the main verb.
+* **Every sentence names its actor**: make the subject a concrete thing under discussion (*we*, *the model*, *the estimator*, *the data*) rather than *This*, *That*, *Such a...*, or *The consequence*. Allow at most one backward-pointing subject per paragraph. Prefer active voice (*X carries almost all of it*, not *almost all of it is carried by X*).
+* **Watch inert main verbs** (*is*, *are*, *has*, *offers*, *provides*, *represents*, *constitutes*). Promote the real action to the main verb unless giving a genuine definition.
+* **Split compounds that stack unrelated claims** joined by colons, semicolons, dashes, or comma chains with *and*, *so*, *since*, *while*, or *where*. Two related claims joined by one connective are fine; three are not. If more than a third of a passage's sentences have this shape, rewrite the passage instead of patching individual sentences.
+* **Split sentences past roughly 40 words**, or past two independent clauses plus a subordinate one.
+* **No clefts**: rewrite *it is because X that Y* to *because X, Y*; *what P cannot tell us is Z* to *P cannot tell us Z*; *this is what lets us do Z* to *X lets us do Z*. Apply the same fix to *there is/are ... that*.
+* **Avoid nominalizations ("zombie nouns")**: watch for process-as-object phrasing ([nominalizations](http://opinionator.blogs.nytimes.com/2012/07/23/zombie-nouns/?_r=2)). Phrases like "the fact that" usually signal one. Let the primary noun and verb name the primary actor and action.
+* **Name the technical relation, not a vague verb**: prefer *estimates*, *predicts*, *assigns*, *defines* over *emits*, *captures*, *encodes*, *leverages*; replace elevated verbs (*posit*, *couples*, *rests on*, *strictly contains*) with plain ones.
+* **Use an em-dash (`---`) only when every alternative is less elegant**: default to a separate sentence, parentheses, a colon, or a comma. Turn a dash used for a dramatic reveal into two sentences. A pair around a list or gloss can stay; never use one as the hinge before a conclusion or in a topic sentence.
+* **Beware of [comma splices](https://www.grammarly.com/blog/comma-splice/) and run-ons.**
+* **No meta-commentary about your own claims**: remove contentless framing such as "The key insight is that...", "It is worth noting that...", "Importantly,", "Note that", "Interestingly", "Of course", "We can see that", and "It is important to note that". State the claim directly.
+* **No set-up frames or colon reveals** ("Two kinds of tool exist, and neither...", "The first is... The second is...", "Our model posits no generative process: ..."). State the fact directly.
+* **Cut rhetorical flourish** (test each candidate by deleting it; if only momentum is lost, leave it deleted):
+  * *Punchy closer*: a short sentence at the end of a passage purely for effect. Fold it into the sentence before.
+  * *Announcing topic sentence*: announces that a fact is coming rather than stating it. Delete it and lead with the fact.
+  * *Coy or negative-space framing*: naming something by what it is not instead of what it is.
+  * *Rhythmic three-item list*: keep only when the items are three distinct facts.
+  * *Metaphor verdict*: an elevated judgment in place of the fact. Say what is actually missing or gained.
+  * *Negated echo*: "an informed move rather than an uninformed one". Define what *informed* means.
+  * *Balanced antithesis*: "X does; Y does not". State the claim that carries the weight and drop the symmetry.
+* **Cut escalating tails**: delete coordinate clauses or trailing words that add emphasis without information (*"..., and they are multiplying"*, *"which X cannot offer at all"*). Do not split them into separate sentences; if a tail holds a real fact, fold that fact into the sentence.
+* **Plain register**: cut intensifiers (*very*, *nice*, *exactly*, *precisely*, *genuinely*, *crucially*, *a real X*) unless they carry technical weight. Delete any sentence that merely restates an earlier claim; refer back to the claim instead.
+* **Preserve meaning during rewrites**: a rewrite may change phrasing, never content. A hedge often tracks what a cited source supports, so tightening it can make a true claim false. If a rewrite would alter a citation claim, a number, or a dataset, leave the sentence and flag it.
+* **Recheck connectives and demonstratives after any rewrite**: after splitting or deleting a sentence, reread the next two sentences and verify that every *however*, *also*, *therefore*, *that gap*, or *such a measurement* still points clearly to preceding text.
 
 ## Words and punctuation
 
-* I prefer simple words over fancy ones.
-* If any word can be cut from a sentence without disturbing flow and/or meaning, it should be cut.
-* The [which vs. that](http://www.chicagomanualofstyle.org/CMS_FAQ/Whichvs.That/Whichvs.That01.html) distinction is a bit dated, but still important.
-* Use \`\` and '' (two single quotes) for open and close quotes in TeX.
-* Please use a spell checker for all files, including accessory files such as responses to reviewers.
-* Define acronyms once in the abstract (if needed), once in the main text, once in the figures, and once in the tables.
-
+* Prefer simple words over fancy ones; cut any word that can be removed without losing meaning or flow.
+* Avoid contractions in the paper body.
+* Observe the [which vs. that](http://www.chicagomanualofstyle.org/CMS_FAQ/Whichvs.That/Whichvs.That01.html) distinction for restrictive vs. non-restrictive clauses.
+* Use scare-quotes sparingly: only to introduce non-standard terminology or flag loaded language, and not after first use.
+* Use `` `` `` and `''` (two single quotes) for opening and closing quotation marks in TeX.
+* Spellcheck all files, including auxiliary documents such as responses to reviewers.
+* Define acronyms once in the abstract (if needed), once in the main text, once in figures, and once in tables.
 
 ## Verb tense
 
-Tense strategy should be consistent.
-There are several different approaches.
-Here are two.
+Keep tense strategy consistent throughout the manuscript. Two common approaches work well:
 
 ### Simple strategy
 
-Use present tense everywhere. 
-This makes a lot of sense for methods-development manuscripts. 
-Even the Discussion can work like this: "In this paper we develop a new approach...".
+Use the present tense throughout. This fits methods-development papers cleanly, including the Discussion ("In this paper we develop a new approach...").
 
 ### Complex strategy
 
-* Follow [this PDF](https://www.unlv.edu/sites/default/files/page_files/27/GradCollege-VerbTenseScientificManuscripts.pdf) as follows:
-  * **Title**: Use the simple present tense when a complete sentence is appropriate, to describe a conclusion supported by the manuscript (e.g., "Gene X is required for cell differentiation").
-  * **Abstract and Introduction**: 
-    * Use the present tense for widely accepted facts (e.g., "DNA is composed of four nucleotides").
-    * Use the present perfect tense for previous research with current relevance (e.g., "Studies have shown").
-    * Use the past tense when referring to specific methods from previous studies (e.g., "Smith sampled 96 swamps").
-    * Use the present tense when describing your contribution (e.g., "In this paper, we devise").
-  * **Methods**: There are two choices you can use, but be consistent.
-    * If your paper is mostly about developing a new method (e.g., "We define a spurtle to be a set _X_") then use the present tense.
-    * If your paper is mostly about experiments, use the past tense (e.g., "We built 200 trees").
-  * **Results**: Primarily use the past tense to describe completed experiments (e.g., "We detected no fluorescence"). Use the present tense when referring to the manuscript itself (e.g., "Figure 1 shows") or defining a something (e.g., "Overlap metric is defined as"). Generally, statements that are always true should be in the present tense, while statements about something done/observed should be in the past tense.
-  * **Discussion**: Use the past tense for specific results and methods (e.g., "We observed"), the present tense for conclusions (e.g., "We conclude"), and the future tense for proposed future research (e.g., "We will investigate").
+Following [standard scientific manuscript tense conventions](https://www.unlv.edu/sites/default/files/page_files/27/GradCollege-VerbTenseScientificManuscripts.pdf):
 
-
+* **Title**: simple present tense when writing a complete sentence summarizing a conclusion (e.g., "Gene X is required for cell differentiation").
+* **Abstract and Introduction**:
+  * Present tense for widely accepted facts (e.g., "DNA is composed of four nucleotides").
+  * Present perfect for prior research with current relevance (e.g., "Studies have shown").
+  * Past tense for specific methods in prior studies (e.g., "Smith sampled 96 sites").
+  * Present tense for your contribution (e.g., "In this paper, we devise").
+* **Methods**: pick one tense and stay consistent—present tense for developing a method ("We define a set *X*"), past tense for completed experiments ("We built 200 trees").
+* **Results**: primarily past tense for completed experiments ("We detected no signal"); present tense when referring to the manuscript itself ("Figure 1 shows") or stating definitions.
+* **Discussion**: past tense for specific results and methods ("We observed"), present tense for conclusions ("We conclude"), and future tense for proposed future work ("We will investigate").
 
 ## Figures
 
-Our foundation for data visualization will be [Fundamentals of Data Visualization](http://serialmentor.com/dataviz/) by Claus O. Wilke.
-Please have a look next time you are designing your figures.
-
-For cartoons, see the [Inkscape tutorial](https://github.com/fredhutchio/inkscape-tutorial) made by Erick.
-SVG should be our default line-art format.
-
+A solid foundation for data visualization is [Fundamentals of Data Visualization](http://serialmentor.com/dataviz/) by Claus O. Wilke. Use SVG as the default format for line art and diagrams.
 
 ### Figure captions
 
-Give descriptive captions to all your figures and tables that start with a clear "headline" summarizing the key finding.
-The caption should lead with the main message, then provide supporting details.
-For example, instead of "Distribution of mutation rates across sites" write "Mutation rates vary dramatically across antibody sites, with CDRs showing 10-fold higher rates than framework regions."
-This headline approach makes figures more informative and follows the principle of leading with your strongest point.
-Note that this guidance is somewhat relaxed for supplementary figures, where the focus may be on explaining complex methodological details or providing technical information rather than highlighting a key finding.
-
+Start every figure and table caption with a clear headline summarizing the key finding, followed by supporting details. For example, instead of "Distribution of mutation rates across sites", write "Mutation rates vary dramatically across antibody sites, with CDRs showing 10-fold higher rates than framework regions." This guideline may be relaxed for supplementary figures focused on technical or methodological details.
 
 ### Referring to figures
 
-Figure descriptions belong in the figure legend, which is the most convenient for readers (the legend and the figure are together).
+Put figure descriptions in the legend so readers can inspect the figure and description together. In the main text, state the finding directly and cite the figure parenthetically:
 
-It is much stronger to make your statement and then refer to a figure parenthetically to justify your claim, such as
+> We find that X and Y (Figure 1).
 
-> Unicorns are generous (Figure 1).
-
-rather than
-
-> As we can see in Figure 1, unicorns are generous.
-
-Even better is to integrate the figure reference into a topic sentence that describes the key finding:
-
-> The \texttt{Rotavirus}, \texttt{Hepatitis}, and \texttt{Flu\_M} datasets have multiple plateaux, exhibiting small average pairwise RF distance when compared with the upper and lower bounds (\cref{f:rf-diameters}).
-
-Avoid constructions like:
-- "as shown in"  
-- "is shown in"
-- "The results are shown in"
-
-Instead, make direct statements about your findings with parenthetical figure references.
-
+Avoid passive or meta constructions such as "as shown in", "is shown in", "The results are shown in", or "We ran an analysis and the results are in Figure 1." Better still, integrate the parenthetical reference into a topic sentence stating the key finding.
 
 ### Figure design
 
-Figure text should be large enough to be easily readable, and consistent across figures.
+Ensure figure text is large enough to read easily and consistent across figures. Use colorblind-safe palettes such as ColorBrewer. Example matplotlib defaults:
 
-I really like colorbrewer colors.
-Chris Small made [a nice SVG with all of them](http://f.cl.ly/items/3J140M2F2C0b1b0R3y0m/colorbrewer_swatch.svg).
-
-Here are some settings I like for matplotlib:
 ```python
 import matplotlib as mpl
 import seaborn as sns
@@ -147,108 +124,64 @@ mpl.rcParams.update({
 sns.despine(fig=fig, offset=10, trim=True)
 ```
 
+## File layout and collaboration
 
-## [Writing procrastinators, this letter is to you](https://www.nature.com/articles/s41587-025-02584-1)
+* Always keep one sentence per line in TeX files.
+* Keep the main manuscript in `main.tex` and bibliography in `main.bib`; avoid splitting the prose across multiple files with `\input` or `\include`.
+* Build with the repository's `Makefile` / `latexmk` setup and ignore generated build artifacts via `.gitignore`.
+* Mark collaborator and reviewer comments with author initials (e.g., `%XY`, `%AB`) on the line directly above the text they refer to. Do not silently delete another author's comment you disagree with: add a rebuttal comment or ask the author after addressing it.
 
+## LaTeX conventions
 
-## [Advice](https://www.mtholyoke.edu/acad/intrel/orwell46.htm) from George Orwell
-* Never use a metaphor, simile, or other figure of speech which you are used to seeing in print.
-* Never use a long word where a short one will do.
-* If it is possible to cut a word out, always cut it out.
-* Never use the passive where you can use the active.
-* Never use a foreign phrase, a scientific word, or a jargon word if you can think of an everyday English equivalent.
-* Break any of these rules sooner than say anything outright barbarous.
+* Use [amsmath alignment environments](https://www.sharelatex.com/learn/Aligning_equations_with_amsmath#/Splitting_and_aligning_an_equation) rather than `eqnarray`.
+* Use `\eqref` to refer to equations (it adds parentheses automatically, so write `\eqref{eq:foo}` rather than `Equation \eqref{eq:foo}`).
+* Prefix labels consistently (`eq:...`, `lem:...`, `fig:...`, `tab:...`).
+* Avoid referring to section numbers where journals disallow them.
+* Keep LaTeX simple so arXiv and journal submissions compile smoothly, with zero undefined references or errors.
 
-Related: [Novelist Cormac McCarthy's tips on how to write a great science paper](https://www.nature.com/articles/d41586-019-02918-5)
+## Cover letters
 
-## File layout
-* Always one sentence per line.
-* Use [this template](https://github.com/matsengrp/tex-template), including the .gitignore and SConstruct files. I work on lots of papers and this makes my life much easier and happier.
-    * The main files that get compiled should be called `main.tex` and `main.bib`. Please do not spread the writing among multiple files using `\input`.
-    * Any compiled files should be ignored via `.gitinore`, and an SConstruct file should be available for easy compilation.
-    * You can include supplementary materials inside a single document: see the template for details.
-* I will mark comments with `%EM` which refer to the line directly after. If the comment is straightforward and you make a change that clearly addresses it, feel free to delete the comment. If you don't agree with the comment or if clarification would be helpful, please add your own "rebuttal" comment just after mine. Rebuttals are totally great. Silently deleting comments you don't agree with is not.
+A cover letter should explain to the editor why the paper matters for the journal's readership rather than merely summarizing the abstract. Highlight what differentiates the work from prior studies and why it will interest the field. See Springer's [guide to cover letters](https://www.springer.com/gp/authors-editors/authorandreviewertutorials/submitting-to-a-journal-and-peer-review/cover-letters/10285574) for a traditional structure.
 
+## Responses to reviewers
 
-## Latex
-* Don't use `eqnarray`, use the various [amsmath alignment commands](https://www.sharelatex.com/learn/Aligning_equations_with_amsmath#/Splitting_and_aligning_an_equation) instead
-* use `eqref` to refer to equations
-* label equations with `eq:...`, lemmas with `lem:...`, etc.
-* Avoid referring to section numbers-- many journals don't allow that.
-* Please keep it simple. Using `include` and complex compilation tricks will only cause pain in arXiv and journal submission steps.
-* Please have your tex compile cleanly, including references.
+* The editor should be able to understand the response from the reviews alone without having to re-read the entire revised manuscript.
+* Reference or quote the new text for nearly every change, including changes in terminology, definitions, and new results.
+* Do not ask questions in the response; when a comment is ambiguous, state and follow your best reading.
+* If a reviewer found a passage unclear, other readers likely will too—rewrite it.
+* Include citations in responses where helpful.
+* Avoid flattering reviewers by default; keep the tone professional and direct.
+* Prefer simplifying and deleting to adding.
 
-
-## Writing a cover letter: advice from Harlan Robins (transcribed as directly as possible from conversation; take with a grain of salt)
-*The point of your cover letter is to tell the editor all sorts of shit that wouldn't be professional in a scientific paper.* This includes
-
-* Bashing and dismissing previous work in the field
-* Speculative discussion of how this paper will enable other amazing things to happen in the field, like "if we could do this then..."
-
-The cover letter is not to summarize the paper. That's what the paper is for. He suggested a structure with one paragraph of bashing then a paragraph contrasting this with our work, including some speculation. Then some bullet points about why the paper will be popular with various types of scientists. A more traditional take from Springer is [available here](https://www.springer.com/gp/authors-editors/authorandreviewertutorials/submitting-to-a-journal-and-peer-review/cover-letters/10285574).
-
-
-## Writing a response to reviewers: advice from Michael Emerman
-* Overall idea: the AE should be able to just read the reviews and not the revised manuscript to understand how you responded.
-* Almost every change should have a direct reference to something new in the text.
-* Changes in terminology, definitions, new results, etc, should all be included.
-* Don't ask questions in your response (if there is uncertainty in something, just go with your best guess of what it is).
-* If the reviewer says something is unclear, then readers will likely find it unclear as well, so best to rewrite.
-* Paper citations in reviews are great.
-* Generally speaking, don't compliment the reviewers, unless they suggest something really great.
-
-[Ten simple rules for writing a response to reviewers](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005730) by Bill Noble.
+See [Ten simple rules for writing a response to reviewers](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005730) by Bill Noble.
 
 ## Checklist for submission
 
 ### Initial submission
 
-* Does the latex compile cleanly?
-* Do we refer to every figure? In order?
-* Have we acknowledged everyone who discussed the work with us?
+* Does the LaTeX compile cleanly with no errors or undefined references?
+* Is every figure referenced in the text, in order?
+* Have you acknowledged everyone who contributed to or discussed the work?
 
 ### Final submission
 
-* Have all `subfigure` and `tikz` uses been eliminated?
-* Are all of the citations up to date? Look for "arxiv" and "biorxiv" and fix them.
-* Have you double checked the grant citations, as well as the author contributions sections?
+* Have problematic packages or constructs (such as `subfigure` or raw `tikz` where journals restrict them) been eliminated?
+* Are all citations up to date (replacing preprints like `arxiv` / `biorxiv` with published versions where available)?
+* Have you double-checked grant citations and author contributions?
 
+## Further reading
 
-
-## [Advice](http://andrewgelman.com/2014/01/14/advice-writing-research-articles/) from Andrew Gelman
-
-### How to write a paper
-1. Start with the conclusions. Write a couple pages on what you've found and what you recommend. In writing these conclusions, you should also be writing some of the introduction, in that you'll need to give enough background so that general readers can understand what you're talking about and why they should care. But you want to start with the conclusions, because that will determine what sort of background information you'll need to give.
-
-2. Now step back. What is the principal evidence for your conclusions? Make some graphs and pull out some key numbers that represent your research findings which back up your claims.
-
-3. Back one more step, now. What are the methods and data you used to obtain your research findings.
-
-4. Now go back and write the literature review and the introduction.
-
-5. Moving forward one last time: go to your results and conclusions and give alternative explanations. Why might you be wrong? What are the limits of applicability of your findings? What future research would be appropriate to follow up on these loose ends?
-
-6. Write the abstract. An easy way to start is to take the first sentence from each of the first five paragraphs of the article. This probably won't be quite right, but I bet it will be close to what you need.
-
-7. Give the article to a friend, ask him or her to spend 15 minutes looking at it, then ask what they think your message was, and what evidence you have for it. Your friend should read the article as a potential consumer, not as a critic. You can find typos on your own time, but you need somebody else's eyes to get a sense of the message you're sending.
-
-### Details
-
-Remove all contentless words and phrases, such as:
-
-- "Of course"
-- "Note that"
-- "Interestingly"
-- "very"
-- "nice"
-- "We can see that"
-- "It is important to note that"
-
-
-### General principles
-
-(a) Don't write something unless you expect people to read it.
-
-(b) This principle holds for tables and figures as well. Consider Table 2. Do you want the reader to know that in line 3, Min Obs is 894? I doubt it. If so, you should make a case for this. If not, don't put it down. When an article is filled with numbers and words that you neither expect or want people to read, this distracts them from the content. . . .
-
-- It's hard for me to believe that the new methods dominate the old methods. Maybe so, but I'd find the presentation more convincing if the authors gave some discussion of why the new methods work better, and—especially important—where the new methods would not be expected to perform well. . . .
+* [Writing procrastinators, this letter is to you](https://www.nature.com/articles/s41587-025-02584-1)
+* [Advice from George Orwell](https://www.mtholyoke.edu/acad/intrel/orwell46.htm):
+  * Never use a metaphor, simile, or other figure of speech you are used to seeing in print.
+  * Never use a long word where a short one will do.
+  * If it is possible to cut a word out, always cut it out.
+  * Never use the passive where you can use the active.
+  * Never use a foreign phrase, scientific word, or jargon word if an everyday English equivalent exists.
+  * Break any of these rules sooner than say anything outright barbarous.
+* [Novelist Cormac McCarthy's tips on how to write a great science paper](https://www.nature.com/articles/d41586-019-02918-5)
+* [Andrew Gelman's advice on writing research articles](http://andrewgelman.com/2014/01/14/advice-writing-research-articles/):
+  * Draft conclusions and key evidence early, then build methods, background, and introduction around them.
+  * Discuss alternative explanations, limitations, and where the method is not expected to perform well.
+  * Test the draft on a reader unfamiliar with the project: ask what message they took away and what evidence supports it.
+  * Do not include words, numbers, tables, or figures you do not expect readers to read.

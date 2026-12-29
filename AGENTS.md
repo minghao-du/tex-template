@@ -1,6 +1,6 @@
 # LaTeX Template Repository
 
-This repository provides a modern LaTeX template with an automated build system for academic paper writing. It follows the writing guidelines used by Erick Matsen's research group.
+This repository provides a modern LaTeX template with an automated build system for academic paper writing. It follows concise, diff-friendly scientific writing guidelines.
 
 ## Overview
 
@@ -35,18 +35,11 @@ make clean
 
 ## Writing Guidelines
 
-Prose style lives in the `scientific-tex-editor` agent, installed at `~/.claude/agents/`;
-source is
-[`agents/scientific-tex-editor.md`](https://github.com/matsen/bipartite/blob/main/agents/scientific-tex-editor.md)
-in `matsen/bipartite`. Use it when drafting or revising prose, and treat it as the source of
-truth rather than restating its rules here. Two rules hold for every edit regardless:
+The operative prose style and scientific editing rules live in [`misc/writing_guidelines.md`](misc/writing_guidelines.md). Use it as the source of truth when drafting or revising prose. These rules hold for every edit regardless:
 
 - **One sentence per line** in TeX files, for easy reorganization and clean diffs
-- **Use an em-dash only when every alternative is less elegant** (machine-written prose overuses them)
-
-`misc/writing_with_erick.md` and the [wiki page](https://github.com/matsengrp/wiki/wiki/writing_with_erick)
-it was copied from are background reading. They are not kept in sync, and they are not the
-operative style.
+- **Use an em-dash (`---`) only when every alternative is less elegant** (machine-written prose overuses them)
+- **Preserve content when rewriting**: never alter what is asserted about a citation, a number, or a dataset without flagging it
 
 ## Build System
 
@@ -74,7 +67,7 @@ The repository automatically builds PDFs on push/PR and uploads them as artifact
 
 ## File Management
 - All compiled files are ignored via `.gitignore`
-- Comments marked with `%EM` or some other initials indicate reviewer feedback
+- Comments marked with `%XY` or some other initials indicate reviewer feedback
 
 ## Authored comments (`%INITIALS`)
 
@@ -85,4 +78,4 @@ The repository automatically builds PDFs on push/PR and uploads them as artifact
 Plain `%` comments without initials (TODO notes, section markers, etc.) may be edited or removed normally.
 
 - Put a comment on the line directly above the text it refers to.
-- Claude marks its own questions and notes with `%CC`.
+- Agents mark their own questions and notes with `%CC`.

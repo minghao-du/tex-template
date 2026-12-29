@@ -23,7 +23,7 @@ make clean
 
 ## Writing Guidelines
 
-This repository follows comprehensive writing guidelines documented in [`misc/writing_with_erick.md`](misc/writing_with_erick.md). Key principles include:
+This repository follows comprehensive writing guidelines documented in [`misc/writing_guidelines.md`](misc/writing_guidelines.md). Key principles include:
 
 - **One sentence per line** in TeX files for easy reorganization and clean diffs
 - Write complete introduction first to ensure proper motivation
@@ -89,4 +89,8 @@ The CI uses a pre-built Docker container for fast, reliable builds.
 
 - All compiled files are ignored via `.gitignore`
 - Commit PDF figures to the repository
-- Use `%EM` or similar initials to mark reviewer comments in TeX files
+- Use `%XY` or similar initials to mark reviewer comments in TeX files
+
+## Acknowledgements
+
+This LaTeX template draws on Erick Matsen’s [bipartite](https://github.com/matsen/bipartite) and his [workflow introduction](https://matsen.group/general/2026/06/06/bipartite.html).
