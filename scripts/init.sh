@@ -24,19 +24,18 @@ mkdir "$dest"
 # Roll back only files created by this initializer on a failed copy or write.
 cleanup() {
     rm -f "$dest/Makefile" "$dest/.latexmkrc" "$dest/.gitignore" "$dest/AGENTS.md" \
-        "$dest/misc/writing_guidelines.md" "$dest/.claude/rules/writing.md" \
+        "$dest/.claude/rules/writing.md" \
         "$dest/main.bib" "$dest/main.tex"
-    rmdir "$dest/figures" "$dest/prep-figures" "$dest/versions" "$dest/misc" \
+    rmdir "$dest/figures" "$dest/prep-figures" "$dest/versions" \
         "$dest/.claude/rules" "$dest/.claude" "$dest" 2>/dev/null || :
 }
 trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
 
 mkdir "$dest/.claude" "$dest/.claude/rules"
-mkdir "$dest/figures" "$dest/prep-figures" "$dest/versions" "$dest/misc"
+mkdir "$dest/figures" "$dest/prep-figures" "$dest/versions"
 cp Makefile .latexmkrc .gitignore AGENTS.md "$dest/"
 cp .claude/rules/writing.md "$dest/.claude/rules/"
-cp misc/writing_guidelines.md "$dest/misc/"
 : > "$dest/main.bib"
 {
     printf '%s\n\n' "$preamble"

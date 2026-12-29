@@ -2,15 +2,13 @@
 
 Follow the project's collaboration agreements and journal requirements. Authors can adapt these local conventions as the paper develops.
 
-## Writing and collaboration
+## Manuscript layout and collaboration
 
-Read [the writing guidelines](misc/writing_guidelines.md) before drafting or revising English prose.
-
-- Work on the requested passage. Keep prose in `main.tex` with one sentence per line and references in `main.bib`.
+- Work on the requested passage. Keep all manuscript prose in a single file (`main.tex`), one sentence per line. Store references in `main.bib`.
 - Preserve facts, attribution and uncertainty during copyediting. Flag suspected errors. For authorized scientific revisions, verify the evidence and explain any changes to claims.
 - Discuss major changes to structure or notation with co-authors first.
 - Preserve all signed comments (such as `%XY` or `%AB`) verbatim, including when rewriting adjacent text. Report which comments you addressed and leave removal to their authors.
-- Place new comments directly above the relevant text. Agents sign their own notes with `%CC`. Ordinary unsigned notes may be edited.
+- Place new comments directly above the relevant text. Collaborators sign their own notes with their initials. Agents sign their own notes with `%CC`. Ordinary unsigned notes may be edited.
 
 ## Building locally
 

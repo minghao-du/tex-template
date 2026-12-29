@@ -12,15 +12,15 @@ cd manuscript
 make pdf
 ```
 
-Choose a new destination whose parent already exists. The initializer copies the preamble, local build files and writing rules. The example text, references, figures, revision history and GitHub workflow stay here. The new directory belongs to your project and needs no separate Git repository, template checkout or writing software to build.
+Choose a new destination whose parent already exists. The initializer copies the preamble, build files and local collaboration rules once. It creates no link back to the template. The example text, references, figures, revision history and GitHub workflow stay here. The new directory belongs to your project and needs no separate Git repository, template checkout or writing software to build.
 
 The first PDF contains a blank page. Replace `\null` in `main.tex` with your first passage. Add verified entries to `main.bib` and uncomment both bibliography lines with the first citation.
 
 ## Write together
 
-Adapt the local [English style guide](misc/writing_guidelines.md), [collaboration rules](AGENTS.md) and LaTeX settings to your project and journal. Draft sections in any order. Keep one sentence per source line and preserve signed comments such as `%XY` verbatim. Polishing preserves meaning. When authors request scientific changes, verify the evidence and explain changes to claims.
+Adapt the [collaboration rules](AGENTS.md) and LaTeX settings to your project and journal. For peer review, update `main.tex` and keep the response in a separate Markdown or TeX file.
 
-For peer review, update `main.tex` and keep the response in a separate Markdown or TeX file. See [Bill Noble’s advice on responding to reviewers](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005730).
+If you use paper-craft, consult its scientific writing guidance there. Authors can supply their own style preferences separately. The initializer copies neither into a new paper.
 
 ## Build and compare
 
