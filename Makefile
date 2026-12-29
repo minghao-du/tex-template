@@ -9,7 +9,7 @@ else
     PDF_VIEWER ?= zathura
 endif
 
-.PHONY: all pdf pdf-figures continuous cont auto clean cleanall cleanfigs diff help
+.PHONY: all pdf pdf-figures continuous cont auto clean cleanall diff help
 
 # Default target - build the PDF
 all: pdf
@@ -22,9 +22,9 @@ pdf:
 pdf-figures:
 	@echo "Converting SVG figures to PDF..."
 	@mkdir -p figures
-	@for svg in prep-figures/*.svg; do \
+	@set -e; for svg in prep-figures/*.svg; do \
 		if [ -f "$$svg" ]; then \
-			pdf="figures/$$(basename $$svg .svg).pdf"; \
+			pdf="figures/$$(basename "$$svg" .svg).pdf"; \
 			echo "Converting $$svg to $$pdf"; \
 			inkscape --export-area-drawing --export-type=pdf --export-filename="$$pdf" "$$svg"; \
 		fi \
@@ -42,16 +42,12 @@ auto: pdf
 
 # Clean auxiliary files (keep PDF)
 clean:
-	latexmk -c
+	latexmk -c main.tex $(wildcard diff.tex)
 
 # Clean everything including PDF
 cleanall:
-	latexmk -C
+	latexmk -C main.tex $(wildcard diff.tex)
 	rm -f diff.tex diff.pdf
-
-# Clean figure PDFs
-cleanfigs:
-	rm -f figures/*.pdf
 
 # Generate diff against previous version
 # Usage: make diff
@@ -59,7 +55,7 @@ cleanfigs:
 diff:
 	@if [ ! -f versions/v1.tex ]; then \
 		echo "Error: versions/v1.tex not found"; \
-		echo "Please create this file to generate diffs"; \
+		echo "Save a previous manuscript revision there before comparing"; \
 		exit 1; \
 	fi
 	latexdiff --config="PICTUREENV=(?:figure|DIFnomarkup|align)[\w\d*@]*" \
@@ -75,7 +71,6 @@ help:
 	@echo "  make cont       - Continuous compilation (watch for changes)"
 	@echo "  make auto       - Open PDF in viewer (Skim/Zathura) and run continuous compilation"
 	@echo "  make clean      - Remove auxiliary files (keep PDF)"
-	@echo "  make cleanall   - Remove all generated files including PDF"
-	@echo "  make cleanfigs  - Remove generated figure PDFs"
-	@echo "  make diff       - Generate diff PDF against versions/v1/main.tex"
+	@echo "  make cleanall   - Remove build files and manuscript PDFs"
+	@echo "  make diff       - Generate diff PDF against versions/v1.tex"
 	@echo "  make help       - Show this help message"

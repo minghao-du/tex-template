@@ -5,7 +5,7 @@ These guidelines promote clear, concise, publication-ready academic prose and di
 ## General principles
 
 * Keep **one sentence per line** in TeX files for easy reorganization and clean diffs without line-wrapping noise.
-* Draft a fairly complete introduction early so the work is properly motivated and cohesive before writing the rest.
+* Draft the requested passage in the order that suits the project. As sections come together, check that the introduction motivates the work.
 * Favor understatement over overstatement. Overstating an advance rarely helps and can alienate reviewers who value prior methods; substantial advances speak for themselves.
 * Spellcheck and read every word of the final version aloud before submitting.
 * **Revise hierarchically**: first at the section level, then paragraph, then sentence, then word. Reversing this order wastes effort on prose that may be cut or moved.
@@ -53,7 +53,8 @@ Many stylistic weaknesses share one root cause: the main clause goes inert and t
   * *Balanced antithesis*: "X does; Y does not". State the claim that carries the weight and drop the symmetry.
 * **Cut escalating tails**: delete coordinate clauses or trailing words that add emphasis without information (*"..., and they are multiplying"*, *"which X cannot offer at all"*). Do not split them into separate sentences; if a tail holds a real fact, fold that fact into the sentence.
 * **Plain register**: cut intensifiers (*very*, *nice*, *exactly*, *precisely*, *genuinely*, *crucially*, *a real X*) unless they carry technical weight. Delete any sentence that merely restates an earlier claim; refer back to the claim instead.
-* **Preserve meaning during rewrites**: a rewrite may change phrasing, never content. A hedge often tracks what a cited source supports, so tightening it can make a true claim false. If a rewrite would alter a citation claim, a number, or a dataset, leave the sentence and flag it.
+* **Preserve meaning when polishing prose.** Keep numbers, datasets, attribution, uncertainty and the scope of each claim intact. Flag suspected factual errors separately.
+* **When authorized to revise the science**, check the relevant result or source before changing a claim. Report the change and its supporting evidence. Flag unresolved questions for the authors.
 * **Recheck connectives and demonstratives after any rewrite**: after splitting or deleting a sentence, reread the next two sentences and verify that every *however*, *also*, *therefore*, *that gap*, or *such a measurement* still points clearly to preceding text.
 
 ## Words and punctuation
@@ -129,7 +130,7 @@ sns.despine(fig=fig, offset=10, trim=True)
 * Always keep one sentence per line in TeX files.
 * Keep the main manuscript in `main.tex` and bibliography in `main.bib`; avoid splitting the prose across multiple files with `\input` or `\include`.
 * Build with the repository's `Makefile` / `latexmk` setup and ignore generated build artifacts via `.gitignore`.
-* Mark collaborator and reviewer comments with author initials (e.g., `%XY`, `%AB`) on the line directly above the text they refer to. Do not silently delete another author's comment you disagree with: add a rebuttal comment or ask the author after addressing it.
+* Mark collaborator and reviewer comments with author initials (e.g., `%XY`, `%AB`) on the line directly above the text they refer to. Preserve signed comments verbatim, even after addressing them. Tell the author what changed and leave removal to them. Agents use `%CC` for their own notes.
 
 ## LaTeX conventions
 
