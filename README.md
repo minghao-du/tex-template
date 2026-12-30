@@ -18,7 +18,9 @@ The first PDF contains a blank page. Replace `\null` in `main.tex` with your fir
 
 ## Manuscript format
 
-The template uses 12 pt Latin Modern on US Letter with one-inch margins and continuous line numbers. The abstract, body and references use double spacing. Figure and table captions use single spacing.
+The template uses 12 pt Latin Modern on US Letter with one-inch margins and continuous line numbers.
+
+The abstract, body and references default to 1.5 line spacing in both PDFs. To change the spacing, edit the option in `\usepackage[onehalfspacing]{setspace}` near the top of `main.tex`. Choose `singlespacing`, `onehalfspacing` or `doublespacing`. Figure and table captions stay single-spaced.
 
 Leave a blank line before each figure or table so that the line number stays beside the preceding paragraph. For numbered lines in displayed equations, use `lineno` version 5 or later with built-in `amsmath` support.
 
