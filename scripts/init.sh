@@ -41,12 +41,11 @@ cp .claude/rules/writing.md "$dest/.claude/rules/"
     printf '%s\n\n' "$preamble"
     cat <<'TEX'
 % Add the title and authors when available.
-\date{}
 \begin{document}
 \null % Replace this blank page with the first passage.
 
 % Uncomment both lines with the first citation.
-% \bibliographystyle{plainurl}
+% \bibliographystyle{unsrturl}
 % \bibliography{main}
 \end{document}
 TEX

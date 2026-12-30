@@ -9,7 +9,7 @@ else
     PDF_VIEWER ?= zathura
 endif
 
-.PHONY: all pdf pdf-figures continuous cont auto clean cleanall diff help
+.PHONY: all pdf draft pdf-figures continuous cont auto clean cleanall diff help
 
 # Default target - build the PDF
 all: pdf
@@ -17,6 +17,9 @@ all: pdf
 # Build the main PDF (without building figures)
 pdf:
 	latexmk
+
+draft:
+	latexmk -jobname=draft -pretex='\def\ShowDraftLabels{1}' main.tex
 
 # Build PDF figures from SVG sources
 pdf-figures:
@@ -43,10 +46,12 @@ auto: pdf
 # Clean auxiliary files (keep PDF)
 clean:
 	latexmk -c main.tex $(wildcard diff.tex)
+	latexmk -c -jobname=draft main.tex
 
 # Clean everything including PDF
 cleanall:
 	latexmk -C main.tex $(wildcard diff.tex)
+	latexmk -C -jobname=draft main.tex
 	rm -f diff.tex diff.pdf
 
 # Generate diff against previous version
@@ -66,7 +71,8 @@ diff:
 # Help message
 help:
 	@echo "LaTeX Makefile - Available targets:"
-	@echo "  make [pdf]      - Build the main PDF"
+	@echo "  make [pdf]      - Build main.pdf without internal labels"
+	@echo "  make draft      - Build draft.pdf with internal labels"
 	@echo "  make pdf-figures - Convert SVG figures to PDF"
 	@echo "  make cont       - Continuous compilation (watch for changes)"
 	@echo "  make auto       - Open PDF in viewer (Skim/Zathura) and run continuous compilation"

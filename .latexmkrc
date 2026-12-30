@@ -2,7 +2,7 @@
 
 # PDF generation via pdflatex
 $pdf_mode = 1;  # 1 = pdflatex
-$pdflatex = 'pdflatex -interaction=nonstopmode -synctex=1 %O %S';
+$pdflatex = 'pdflatex -interaction=nonstopmode -synctex=1 %O %P';
 
 # Bibliography handling
 $bibtex_use = 2;  # Run bibtex when .bib file changes

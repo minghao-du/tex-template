@@ -16,6 +16,14 @@ Choose a new destination whose parent already exists. The initializer copies the
 
 The first PDF contains a blank page. Replace `\null` in `main.tex` with your first passage. Add verified entries to `main.bib` and uncomment both bibliography lines with the first citation.
 
+## Manuscript format
+
+The template uses 12 pt Latin Modern on US Letter with one-inch margins and continuous line numbers. The abstract, body and references use double spacing. Figure and table captions use single spacing.
+
+Leave a blank line before each figure or table so that the line number stays beside the preceding paragraph. For numbered lines in displayed equations, use `lineno` version 5 or later with built-in `amsmath` support.
+
+Use `\autoref{fig:sample}` for a linked figure name and number, `\eqref{eq:key}` for an equation number and `\cite{key}` for a numbered citation. BibTeX's `unsrturl` style numbers references in order of first citation and retains URL and DOI links. To print all links in black, replace `colorlinks,allcolors=LinkBlue` with `hidelinks` in the preamble.
+
 ## Write together
 
 Adapt the [collaboration rules](AGENTS.md) and LaTeX settings to your project and journal. For peer review, update `main.tex` and keep the response in a separate Markdown or TeX file.
@@ -26,10 +34,11 @@ If you use paper-craft, consult its scientific writing guidance there. Authors c
 
 Run commands from the directory containing `main.tex`. Use one build or watcher at a time.
 
-- `make pdf` builds `main.pdf`. Use `make cont` for continuous compilation or `make auto` to also open a viewer (override with `PDF_VIEWER=...`).
+- `make pdf` builds `main.pdf` without internal label names. Use `make cont` for continuous compilation or `make auto` to also open a viewer (override with `PDF_VIEWER=...`).
+- `make draft` builds a separate `draft.pdf` showing internal labels such as `fig:sample`. Run `make pdf draft` to refresh both PDFs from the same source.
 - Place ready-to-use PDF figures in `figures/`. For SVG artwork, `make pdf-figures` uses Inkscape to convert each `prep-figures/NAME.svg` to `figures/NAME.pdf`. **Reserve these output names** because conversion overwrites matching files. Include required figures when sharing the manuscript.
 - To compare revisions, save a genuine earlier `main.tex` as `versions/v1.tex` before editing. Run `make diff` with [latexdiff](https://ctan.org/pkg/latexdiff) installed to generate `diff.pdf`.
-- `make clean` removes auxiliary files. `make cleanall` also removes manuscript and comparison PDFs. Both preserve figures.
+- `make clean` removes auxiliary files. `make cleanall` also removes the manuscript, draft and comparison PDFs. Both preserve figures.
 
 ## Template repository
 

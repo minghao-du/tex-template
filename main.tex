@@ -1,33 +1,45 @@
-\documentclass{article}
+\documentclass[12pt,letterpaper]{article}
 
-%%%% Patch to make lineno work nicely with amsmath
-% https://tex.stackexchange.com/a/461192
-\usepackage{lineno}
-\usepackage{amsmath}  %% <- after lineno
-\usepackage{etoolbox} %% <- for \cspreto, \csappto
-%% Patch 'normal' math environments:
-\newcommand*\linenomathpatch[1]{%
-  \cspreto{#1}{\linenomath}%
-  \cspreto{#1*}{\linenomath}%
-  \csappto{end#1}{\endlinenomath}%
-  \csappto{end#1*}{\endlinenomath}%
-}
-\linenomathpatch{equation}
-\linenomathpatch{gather}
-\linenomathpatch{multline}
-\linenomathpatch{align}
-\linenomathpatch{alignat}
-\linenomathpatch{flalign}
-\linenumbers%
-%%%% end patching
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\doublespacing
 
+\usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{amssymb}
 \usepackage{amsthm}
 \usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
-\usepackage[inline]{showlabels}
-\renewcommand{\showlabelfont}{\tiny\sffamily}
+\usepackage[font={small,singlespacing},labelfont=bf,labelsep=period]{caption}
+
+\usepackage{xcolor}
+\usepackage[mathlines]{lineno}
+\renewcommand{\linenumberfont}{\normalfont\sffamily\scriptsize\color{black!55}}
+\setlength{\linenumbersep}{14pt}
+\linenumbers
+
+\usepackage{titling}
+\setlength{\droptitle}{-2em}
+\renewcommand{\maketitlehooka}{\nolinenumbers\setstretch{1}}
+\pretitle{\centering\LARGE\bfseries}
+\posttitle{\par}
+\predate{\centering}
+\postdate{\par}
+\date{}
+
+\definecolor{LinkBlue}{HTML}{245681}
+\usepackage{xurl}
+\usepackage[colorlinks,allcolors=LinkBlue]{hyperref}
+\urlstyle{same}
+
+%CC Only make draft defines \ShowDraftLabels.
+\ifdefined\ShowDraftLabels
+  \usepackage[inline]{showlabels}
+  \renewcommand{\showlabelrefline}{\kern 2.5ex}
+  \renewcommand{\showlabelfont}{\scriptsize\sffamily\color{black!65}}
+\fi
 
 \newtheorem{lemma}{Lemma}
 \newtheorem{prop}{Proposition}
@@ -68,6 +80,8 @@
 % Here we... (describe approach)
 % What we found
 % How it matters
+State the question and explain how you addressed it.
+Summarize the main finding and why it matters.
 \end{abstract}
 
 
@@ -85,7 +99,8 @@
 % We find that...
 
 
-Hooray for Joe~\cite{Felsenstein1981-zs}.
+Cite the original study when introducing a method.
+For example, Felsenstein~\cite{Felsenstein1981-zs} described how to infer evolutionary trees from DNA sequences using maximum likelihood.
 
 % NOTE: here I'm writing a results-first paper. A methods-first paper should
 % still have a Methods overview before really getting into the details.
@@ -95,12 +110,12 @@ Hooray for Joe~\cite{Felsenstein1981-zs}.
 % In order to [insert research question statement] we developed a method...
 % Here we give a brief overview of how this method works; full details can be found in the Methods section.
 
-\begin{figure}[h]
+\autoref{fig:sample} shows a PDF included from the manuscript's figures directory.
+
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.35\textwidth]{figures/sample-figure.pdf}
-\caption{\
-Sample figure demonstrating the build process.
-}%
+\caption{Sample figure demonstrating the build process.}
 \label{fig:sample}
 \end{figure}
 
@@ -120,6 +135,8 @@ Sample figure demonstrating the build process.
 % Limitations
 
 % Why science is better now, and prospects for future work
+Explain how the findings change our understanding of the problem.
+Identify the main limitation and what further evidence could resolve it.
 
 
 \section*{Materials and methods}
@@ -127,9 +144,10 @@ Sample figure demonstrating the build process.
 \subsection*{Data}
 
 % Then whatever methods details you have.
+Describe the data sources and cite the software used to process the data, such as Biopython~\cite{cock_biopython_2009}.
 
 
-\bibliographystyle{plainurl}
+\bibliographystyle{unsrturl}
 \bibliography{main}
 
 
